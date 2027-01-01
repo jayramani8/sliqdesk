@@ -4,6 +4,49 @@ SliqDesk is a multi-tenant support desk SaaS application built with **Node.js, E
 
 ---
 
+## Quick Start — How to Start Both Servers
+
+### Option 1: Docker Compose (Starts MongoDB + Backend + Frontend)
+Run from the project root:
+```bash
+docker compose up --build
+```
+Seed demo organizations & tickets (in a second terminal while running):
+```bash
+docker compose exec backend npm run seed
+```
+
+### Option 2: Local Development (Without Docker)
+1. Ensure MongoDB is running locally on `localhost:27017`.
+2. Create `backend/.env` (if not already present):
+   ```bash
+   cp backend/.env.example backend/.env
+   # Set MONGO_URI=mongodb://localhost:27017/sliqdesk in backend/.env
+   ```
+3. Install dependencies & seed sample data (first time only):
+   ```bash
+   cd backend && npm install && npm run seed
+   cd ../frontend && npm install
+   ```
+4. **Start Backend (Port `8000`)** — Terminal 1:
+   ```bash
+   cd backend && npm run dev
+   ```
+5. **Start Frontend (Port `3000`)** — Terminal 2:
+   ```bash
+   cd frontend && npm run dev
+   ```
+   *(Or run both in one terminal from the project root)*:
+   ```bash
+   (cd backend && npm run dev) & (cd frontend && npm run dev) && wait
+   ```
+
+- **Frontend UI:** http://localhost:3000
+- **Backend Health Check:** http://localhost:8000/api/health
+- **Demo Admin Login:** `admin@acme.com` / `Password123!`
+
+---
+
 ## 1. Technology Stack
 
 | Layer | Technologies |
